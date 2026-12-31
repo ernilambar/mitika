@@ -1,36 +1,60 @@
-# Agent guide
+# AGENTS.md
 
-A macOS menu bar app that shows the Bikram Sambat (BS) date. Swift 6, SwiftUI, macOS 15+, arm64 only.
+## Overview
+
+Mitika is a macOS menu bar app that shows the Bikram Sambat (BS) date and a month calendar with
+Gregorian days alongside. It is written in Swift 6 with SwiftUI for macOS 15+ on Apple silicon
+(arm64), with all date logic in the local `CalendarKit` Swift package.
+
+## Setup
+
+No third-party dependencies, package installs, or environment variables are required. Use an Apple
+silicon Mac with macOS 15+ and Xcode 16 or later (Command Line Tools with the macOS 26 SDK also work
+for local builds).
+
+```sh
+xcode-select --install
+swift --version
+./scripts/dev.sh run
+```
 
 ## Commands
 
-- `./scripts/dev.sh check`: lint, test and release build. Run it before you call a change finished.
-- `./scripts/dev.sh test`: tests only. Also works on Linux, as does `lint`.
-- `./scripts/dev.sh run`: build and launch.
+Build: `./scripts/dev.sh build`
+Test: `./scripts/dev.sh test`
+Lint: `./scripts/dev.sh lint`
+Format: `./scripts/dev.sh format`
+Typecheck: `swift build --package-path CalendarKit`
 
-Without Xcode, `scripts/dev.sh` builds the app with SwiftPM from a package generated in `build/clt`. That path is for
-local development only. Bundle settings it needs from `App.xcconfig` are listed in `bundle_app`.
+`./scripts/dev.sh help` lists all tasks. `lint` and `test` also work on Linux; the app target builds
+only on macOS with arm64. Without Xcode, `scripts/dev.sh` generates a SwiftPM package in
+`build/clt` for local development only; release builds require Xcode.
 
-On Linux the app target can't be compiled. Say so when you have changed `App/`.
+## Conventions
 
-## Layout
+- Keep domain logic in `CalendarKit/Sources/BikramSambat` (Foundation only) and
+  `CalendarKit/Sources/CalendarFeature` (Foundation + Observation). `App/` contains only views and
+  macOS services; views display state and forward actions.
+- Do date arithmetic with whole-day numbers, never by adding 86,400 seconds, which breaks across
+  daylight saving.
+- `BSDate` and `BSMonth` must not be able to hold invalid values; keep their initializers failable.
+  The menu bar title must never be blank.
+- The app name lives only in `Config/App.xcconfig`; do not hardcode it in type names, comments, or
+  UI code. New files in `App/` join the Xcode target automatically; never edit `project.pbxproj` for
+  them.
+- Do not change `CalendarKit/Sources/BikramSambat/MonthLengths.swift` without an official calendar
+  source, and update the known dates in `ConversionTests.swift` to match. Add no third-party
+  dependencies, network access, or entitlements without asking.
 
-| Path | Role | May import |
-| --- | --- | --- |
-| `CalendarKit/Sources/BikramSambat` | Conversion, month grid, formatting | Foundation |
-| `CalendarKit/Sources/CalendarFeature` | Observable settings and calendar state | the above, Observation |
-| `App/` | Views and macOS services | everything |
+## Quality gate
 
-Logic belongs in `CalendarKit`, where it can be tested. Views only display state and forward actions.
+Run this before declaring any task complete and verify it exits with code 0:
 
-## Rules
+```sh
+./scripts/dev.sh check
+```
 
-- The app name is set in `Config/App.xcconfig`. Don't put it in type names, comments or UI code.
-- Don't edit `MonthLengths.swift` without an official source. See `CONTRIBUTING.md`.
-- Convert dates with whole-day numbers. Adding 86,400 seconds breaks across daylight saving.
-- `BSDate` and `BSMonth` can't hold invalid values. Keep their initializers failable.
-- The menu bar title must never be blank, or the user has nothing to click.
-- System notifications can arrive off the main thread. Follow the pattern in `ClockObserver`.
-- Add no third-party dependencies, network access or entitlements without asking.
-- Files added to `App/` join the target automatically. Don't edit `project.pbxproj` for them.
-- Cover new logic with a happy test and an angry test (bad input, limits, corrupted settings).
+This runs `swift format lint --strict`, the full test suite, and a signed release build, matching
+CI (`.github/workflows/ci.yml`). If only style fails, run `./scripts/dev.sh format` and re-run the
+gate. On Linux, state that the app target could not be compiled when `App/` changed. Cover new logic
+with a happy-path test and an angry-path test for bad input, limits, or corrupted settings.
