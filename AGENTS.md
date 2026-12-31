@@ -46,6 +46,15 @@ only on macOS with arm64. Without Xcode, `scripts/dev.sh` generates a SwiftPM pa
   source, and update the known dates in `ConversionTests.swift` to match. Add no third-party
   dependencies, network access, or entitlements without asking.
 
+## Changelog
+
+Manage `CHANGELOG.md` with `npx @nilambar/flatlog` (`--help` lists the commands). Validate it after
+every change:
+
+```sh
+npx @nilambar/flatlog validate
+```
+
 ## Quality gate
 
 Run this before declaring any task complete and verify it exits with code 0:

@@ -1,4 +1,4 @@
-/// Days in each month, Baisakh to Chaitra, indexed by Bikram Sambat year.
+/// Days in each month, Baishakh to Chaitra, indexed by Bikram Sambat year.
 ///
 /// Month lengths follow astronomical observation, so there is no formula for them.
 /// Years after 2083 are projections: compare them with the official patro as each one

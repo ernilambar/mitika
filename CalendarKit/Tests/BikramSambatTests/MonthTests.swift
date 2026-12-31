@@ -17,9 +17,9 @@ struct MonthHappyTests {
   @Test("Navigation crosses the new year")
   func newYear() throws {
     let chaitra = try #require(BSMonth(year: 2083, month: 12))
-    let baisakh = try #require(BSMonth(year: 2084, month: 1))
-    #expect(chaitra.next == baisakh)
-    #expect(baisakh.previous == chaitra)
+    let baishakh = try #require(BSMonth(year: 2084, month: 1))
+    #expect(chaitra.next == baishakh)
+    #expect(baishakh.previous == chaitra)
   }
 }
 
