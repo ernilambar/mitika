@@ -20,6 +20,10 @@ struct CalendarPopup: View {
     .onReceive(NotificationCenter.default.publisher(for: NSWindow.didResignKeyNotification)) { _ in
       model.showToday()
     }
+    // Catches a day change that the clock notifications missed.
+    .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
+      model.refresh()
+    }
   }
 
   private var header: some View {

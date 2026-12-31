@@ -16,10 +16,11 @@
 
 ## Features
 
-- Shows the Bikram Sambat date in the menu bar, such as `१६ पुस २०८३` or `16 Poush 2083`
+- Shows the Bikram Sambat date in the menu bar, such as `१६ पुष २०८३` or `16 Paush 2083`
 - Opens a full month calendar when you click it, with optional Gregorian days alongside
 - Lets you choose Nepali or English, and write your own date format
 - Can start the week on Sunday or Monday, and open at login
+- Changes the date at midnight in your Mac's time zone
 - Works offline and collects nothing
 
 ## Requirements

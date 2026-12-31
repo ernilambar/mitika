@@ -42,7 +42,7 @@ Open **Settings** from the popup, then pick a preset or type a format.
 | Code | English | Nepali |
 | --- | --- | --- |
 | `YYYY`, `YY` | 2083, 83 | २०८३, ८३ |
-| `MMMM`, `MMM` | Poush, Pou | पुस, पुस |
+| `MMMM` | Paush | पुष |
 | `MM`, `M` | 09, 9 | ०९, ९ |
 | `DD`, `D` | 06, 6 | ०६, ६ |
 | `dddd`, `ddd` | Monday, Mon | सोमबार, सोम |

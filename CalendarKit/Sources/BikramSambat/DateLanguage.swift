@@ -9,23 +9,15 @@ public enum DateLanguage: String, CaseIterable, Sendable {
       case .nepali:
         [
           "वैशाख", "जेठ", "असार", "साउन", "भदौ", "असोज",
-          "कात्तिक", "मंसिर", "पुस", "माघ", "फागुन", "चैत",
+          "कात्तिक", "मंसिर", "पुष", "माघ", "फागुन", "चैत",
         ]
       case .english:
         [
-          "Baisakh", "Jestha", "Ashadh", "Shrawan", "Bhadra", "Ashwin",
-          "Kartik", "Mangsir", "Poush", "Magh", "Falgun", "Chaitra",
+          "Baishakh", "Jestha", "Ashadh", "Shrawan", "Bhadra", "Ashwin",
+          "Kartik", "Mangsir", "Paush", "Magh", "Falgun", "Chaitra",
         ]
       }
     return names[month - 1]
-  }
-
-  /// Nepali month names are already short and have no standard abbreviation.
-  public func shortMonthName(_ month: Int) -> String {
-    switch self {
-    case .nepali: monthName(month)
-    case .english: String(monthName(month).prefix(3))
-    }
   }
 
   public func weekdayName(_ weekday: Weekday) -> String {
@@ -41,7 +33,7 @@ public enum DateLanguage: String, CaseIterable, Sendable {
 
   public func shortWeekdayName(_ weekday: Weekday) -> String {
     switch self {
-    case .nepali: ["आइत", "सोम", "मङ्गल", "बुध", "बिही", "शुक्र", "शनि"][weekday.rawValue]
+    case .nepali: ["आइत", "सोम", "मंगल", "बुध", "बिहि", "शुक्र", "शनि"][weekday.rawValue]
     case .english: String(weekdayName(weekday).prefix(3))
     }
   }

@@ -27,14 +27,14 @@ struct CalendarModelHappyTests {
   @Test("Titles describe today and follow the settings")
   func titles() {
     let model = makeModel(FakeClock("2026-12-31T06:00:00Z"))
-    #expect(model.menuBarTitle == "16 Poush 2083")
-    #expect(model.monthTitle == "Poush 2083")
+    #expect(model.menuBarTitle == "16 Paush 2083")
+    #expect(model.monthTitle == "Paush 2083")
     #expect(model.gregorianTitle == "Dec 2026 – Jan 2027")
 
     model.settings.language = .nepali
     model.settings.pattern = "ddd, D MMMM"
-    #expect(model.menuBarTitle == "बिही, १६ पुस")
-    #expect(model.monthTitle == "पुस २०८३")
+    #expect(model.menuBarTitle == "बिहि, १६ पुष")
+    #expect(model.monthTitle == "पुष २०८३")
   }
 
   @Test("Months can be browsed and reset")
@@ -47,14 +47,14 @@ struct CalendarModelHappyTests {
     model.showPreviousMonth()
     #expect(model.monthTitle == "Mangsir 2083")
     model.showToday()
-    #expect(model.monthTitle == "Poush 2083")
+    #expect(model.monthTitle == "Paush 2083")
   }
 
   @Test("A new month is followed at midnight")
   func rollover() {
     let clock = FakeClock("2027-01-14T18:14:59Z")
     let model = makeModel(clock)
-    #expect(model.menuBarTitle == "30 Poush 2083")
+    #expect(model.menuBarTitle == "30 Paush 2083")
     clock.date += 1
     model.refresh()
     #expect(model.menuBarTitle == "1 Magh 2083")
@@ -87,7 +87,7 @@ struct CalendarModelAngryTests {
     clock.date = FakeClock("2026-12-31T06:00:00Z").date
     model.refresh()
     model.showToday()
-    #expect(model.monthTitle == "Poush 2083")
+    #expect(model.monthTitle == "Paush 2083")
   }
 
   @Test("Browsing past the last month stays put")

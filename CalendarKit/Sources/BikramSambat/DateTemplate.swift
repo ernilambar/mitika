@@ -8,7 +8,6 @@ public struct DateTemplate: Hashable, Sendable {
     case year = "YYYY"
     case shortYear = "YY"
     case monthName = "MMMM"
-    case shortMonthName = "MMM"
     case paddedMonth = "MM"
     case month = "M"
     case paddedDay = "DD"
@@ -18,13 +17,14 @@ public struct DateTemplate: Hashable, Sendable {
   }
 
   public static let maximumLength = 64
+  /// A wider menu bar title risks being hidden by macOS, which would leave nothing to click.
+  public static let maximumRenderedLength = 40
   public static let standard = DateTemplate("D MMMM YYYY")
 
   public static let presets = [
     standard,
     DateTemplate("ddd, D MMMM"),
     DateTemplate("dddd, D MMMM YYYY"),
-    DateTemplate("D MMM"),
     DateTemplate("YYYY-MM-DD"),
     DateTemplate("YYYY/MM/DD"),
     DateTemplate("DD/MM/YY"),
@@ -40,9 +40,12 @@ public struct DateTemplate: Hashable, Sendable {
 
   /// Never returns blank text, which would leave nothing to click in the menu bar.
   public func string(from date: BSDate, language: DateLanguage) -> String {
-    let result = render(date, language)
-    let isBlank = result.allSatisfy(\.isWhitespace)
-    return isBlank ? Self.standard.render(date, language) : result
+    let result = String(render(date, language).prefix(Self.maximumRenderedLength))
+    // Whitespace alone isn't enough to check: zero-width characters are invisible too.
+    let isVisible = result.contains {
+      $0.isLetter || $0.isNumber || $0.isSymbol || $0.isPunctuation
+    }
+    return isVisible ? result : Self.standard.render(date, language)
   }
 
   private func render(_ date: BSDate, _ language: DateLanguage) -> String {
@@ -73,7 +76,6 @@ extension DateTemplate.Token {
     case .year: language.number(date.year)
     case .shortYear: language.number(date.year % 100, width: 2)
     case .monthName: language.monthName(date.month)
-    case .shortMonthName: language.shortMonthName(date.month)
     case .paddedMonth: language.number(date.month, width: 2)
     case .month: language.number(date.month)
     case .paddedDay: language.number(date.day, width: 2)

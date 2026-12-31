@@ -47,7 +47,7 @@ public struct BSDate: Hashable, Sendable {
   public static let supportedYears =
     MonthLengths.firstYear...(MonthLengths.firstYear + MonthLengths.table.count - 1)
 
-  /// 1 Baisakh 2000 BS is 14 April 1943.
+  /// 1 Baishakh 2000 BS is 14 April 1943.
   private static let epochDayNumber = GregorianDate(year: 1943, month: 4, day: 14)!.dayNumber
 
   public var gregorian: GregorianDate { GregorianDate(dayNumber: dayNumber) }

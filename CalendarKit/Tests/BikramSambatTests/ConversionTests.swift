@@ -68,7 +68,10 @@ struct ConversionAngryTests {
 
   @Test(
     "Impossible Gregorian dates are rejected",
-    arguments: [(2026, 2, 29), (2100, 2, 29), (2026, 4, 31), (2026, 0, 1), (2026, 13, 1)])
+    arguments: [
+      (2026, 2, 29), (2100, 2, 29), (2026, 4, 31), (2026, 0, 1), (2026, 13, 1),
+      (Int.max, 1, 1), (Int.min, 1, 1), (0, 1, 1), (10_000, 1, 1),
+    ])
   func impossibleGregorian(year: Int, month: Int, day: Int) {
     #expect(GregorianDate(year: year, month: month, day: day) == nil)
   }
@@ -81,7 +84,13 @@ struct ConversionAngryTests {
     #expect(BSDate(GregorianDate(dayNumber: lastDay.gregorian.dayNumber + 1)) == nil)
   }
 
-  @Test("Extreme clocks don't crash", arguments: [Date.distantPast, Date.distantFuture])
+  @Test(
+    "Extreme clocks don't crash",
+    arguments: [
+      Date.distantPast, Date.distantFuture,
+      Date(timeIntervalSince1970: .greatestFiniteMagnitude),
+      Date(timeIntervalSince1970: -.greatestFiniteMagnitude),
+    ])
   func extremeClocks(date: Date) {
     #expect(BSDate(date, timeZone: kathmandu) == nil)
   }

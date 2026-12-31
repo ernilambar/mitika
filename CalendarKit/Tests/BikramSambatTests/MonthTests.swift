@@ -6,7 +6,7 @@ import Testing
 struct MonthHappyTests {
   @Test("Days land under the right weekday")
   func placement() throws {
-    // 1 Poush 2083 is a Wednesday.
+    // 1 Paush 2083 is a Wednesday.
     let month = try #require(BSMonth(year: 2083, month: 9))
     let sundayFirst = month.weeks(startingOn: .sunday)
     #expect(sundayFirst[0].firstIndex { $0 != nil } == 3)

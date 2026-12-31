@@ -9,7 +9,8 @@ public struct GregorianDate: Hashable, Sendable {
   /// Returns `nil` when the components don't name a real day.
   public init?(year: Int, month: Int, day: Int) {
     self.init(uncheckedYear: year, month: month, day: day)
-    guard (1...12).contains(month), (1...31).contains(day),
+    // The year is checked first so that the day arithmetic can't overflow.
+    guard (1...9999).contains(year), (1...12).contains(month), (1...31).contains(day),
       GregorianDate(dayNumber: dayNumber) == self
     else { return nil }
   }
