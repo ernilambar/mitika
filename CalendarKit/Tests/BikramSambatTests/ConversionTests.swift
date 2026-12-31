@@ -11,6 +11,16 @@ struct ConversionHappyTests {
     "Known dates convert both ways",
     arguments: [
       ((2000, 1, 1), (1943, 4, 14)),
+      ((2007, 11, 7), (1951, 2, 18)),  // Democracy Day
+      ((2017, 9, 1), (1960, 12, 15)),  // Royal coup
+      ((2019, 9, 1), (1962, 12, 16)),  // Panchayat constitution
+      ((2046, 12, 26), (1990, 4, 8)),  // Multiparty democracy restored
+      ((2047, 7, 23), (1990, 11, 9)),  // 1990 constitution
+      ((2058, 2, 19), (2001, 6, 1)),  // Royal massacre
+      ((2063, 1, 11), (2006, 4, 24)),  // Loktantra Day
+      ((2065, 2, 15), (2008, 5, 28)),  // Republic declared
+      ((2072, 1, 12), (2015, 4, 25)),  // Gorkha earthquake
+      ((2072, 6, 3), (2015, 9, 20)),  // Constitution of Nepal
       ((2080, 1, 1), (2023, 4, 14)),
       ((2081, 1, 1), (2024, 4, 13)),
       ((2082, 1, 1), (2025, 4, 14)),
