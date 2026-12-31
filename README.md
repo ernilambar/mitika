@@ -6,10 +6,10 @@
 
 **Today's Nepali date in your Mac's menu bar.**
 
+[![Release](https://img.shields.io/github/v/release/ernilambar/mitika)](https://github.com/ernilambar/mitika/releases/latest)
 [![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 ![macOS 15+](https://img.shields.io/badge/macOS-15%2B-000000?logo=apple&logoColor=white)
 ![Apple silicon](https://img.shields.io/badge/Apple%20silicon-arm64-555555)
-![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
 </div>
