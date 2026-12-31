@@ -27,17 +27,20 @@
 
 - A Mac with Apple silicon, running macOS 15 or later
 
-## Build and run
+## Install
 
-```sh
-./scripts/dev.sh run
-```
+1. Download `Mitika-macos-arm64.zip` from the [latest release](https://github.com/ernilambar/mitika/releases/latest).
+2. Unzip it and move **Mitika** to your **Applications** folder.
+3. Open it. macOS blocks the first launch because the app is not notarized by Apple.
+4. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**, then confirm.
+
+You only need to do steps 3 and 4 once per download.
 
 The app has no Dock icon. Look for the date in the menu bar. To move it, hold ⌘ Command and drag it.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development.
+See [CONTRIBUTING.md](CONTRIBUTING.md) to build from source and contribute.
 
 ## License
 
