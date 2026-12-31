@@ -23,6 +23,7 @@ public struct DateTemplate: Hashable, Sendable {
 
   public static let presets = [
     standard,
+    DateTemplate("D MMMM"),
     DateTemplate("ddd, D MMMM"),
     DateTemplate("dddd, D MMMM YYYY"),
     DateTemplate("YYYY-MM-DD"),

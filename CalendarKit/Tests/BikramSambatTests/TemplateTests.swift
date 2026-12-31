@@ -32,6 +32,14 @@ struct TemplateHappyTests {
     let results = DateTemplate.presets.map { $0.string(from: date, language: .english) }
     #expect(Set(results).count == results.count)
   }
+
+  @Test("Day and month preset renders without the year")
+  func dayMonthPreset() {
+    let preset = DateTemplate("D MMMM")
+    #expect(DateTemplate.presets.contains(preset))
+    #expect(preset.string(from: date, language: .english) == "6 Paush")
+    #expect(preset.string(from: date, language: .nepali) == "६ पुष")
+  }
 }
 
 @Suite("Date format: angry cases")
