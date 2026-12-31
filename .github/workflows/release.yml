@@ -37,9 +37,9 @@ jobs:
           fi
 
       - name: Setup Node
-        uses: actions/setup-node@v7
+        uses: ./.github/actions/setup-node-cache
         with:
-          node-version: 24
+          flatlog-version: '3.2.0'
 
       - name: Check changelog matches tag
         env:
@@ -67,9 +67,9 @@ jobs:
           ditto -c -k --keepParent "build/Build/Products/Release/$name.app" "dist/$name-macos-arm64.zip"
 
       - name: Setup Node
-        uses: actions/setup-node@v7
+        uses: ./.github/actions/setup-node-cache
         with:
-          node-version: 24
+          flatlog-version: '3.2.0'
 
       - name: Publish
         env:

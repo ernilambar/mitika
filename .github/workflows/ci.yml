@@ -51,13 +51,15 @@ jobs:
       - run: ./scripts/dev.sh check
 
   changelog:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - name: Setup Node
+        uses: ./.github/actions/setup-node-cache
         with:
-          node-version: 24
+          flatlog-version: '3.2.0'
       - run: npx --yes @nilambar/flatlog@3.2.0 validate
