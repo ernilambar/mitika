@@ -8,7 +8,7 @@ You need an Apple silicon Mac with macOS 15 or later and Xcode 16 or later. Ther
 dependencies.
 
 ```sh
-./dev.sh run
+./scripts/dev.sh run
 ```
 
 ## Make a change
@@ -16,7 +16,7 @@ dependencies.
 1. Open an issue first if the change is large or alters how the app behaves.
 2. Create a branch from `main`.
 3. Add tests for the normal case and for bad input. The suites are named "happy" and "angry".
-4. Run `./dev.sh check`. If only the style check fails, `./dev.sh format` fixes most of it.
+4. Run `./scripts/dev.sh check`. If only the style check fails, `./scripts/dev.sh format` fixes most of it.
 5. Open a pull request that says what changed and why. Add a screenshot for visual changes.
 
 ## Correct a date

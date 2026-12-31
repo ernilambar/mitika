@@ -30,7 +30,7 @@
 ## Build and run
 
 ```sh
-./dev.sh run
+./scripts/dev.sh run
 ```
 
 The app has no Dock icon. Look for the date in the menu bar.
@@ -60,8 +60,8 @@ the official calendar is published. [Report a wrong date](../../issues/new) if y
 ## Development
 
 ```sh
-./dev.sh check   # lint, test and build: run this before you push
-./dev.sh help    # all commands
+./scripts/dev.sh check   # lint, test and build: run this before you push
+./scripts/dev.sh help    # all commands
 ```
 
 | Folder | Contents |

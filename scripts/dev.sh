@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Local development tasks. CI runs `./dev.sh check` too, so a pass here should mean a pass there.
+# Local development tasks. CI runs `./scripts/dev.sh check` too, so a pass here should mean a pass there.
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 config=Config/App.xcconfig
 scheme=App
@@ -166,7 +166,7 @@ run_app() {
 
 usage() {
   cat <<'USAGE'
-Usage: ./dev.sh [command]
+Usage: ./scripts/dev.sh [command]
 
   check    Lint, test and make a release build. Run this before you push. (default)
   run      Build and launch the app
