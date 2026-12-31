@@ -17,7 +17,7 @@
 ## Features
 
 - Shows the Bikram Sambat date in the menu bar, such as `१६ पुस २०८३` or `16 Poush 2083`
-- Opens a full month calendar when you click it, with Gregorian days alongside
+- Opens a full month calendar when you click it, with optional Gregorian days alongside
 - Lets you choose Nepali or English, and write your own date format
 - Can start the week on Sunday or Monday, and open at login
 - Works offline and collects nothing
@@ -33,7 +33,7 @@
 ./scripts/dev.sh run
 ```
 
-The app has no Dock icon. Look for the date in the menu bar.
+The app has no Dock icon. Look for the date in the menu bar. To move it, hold ⌘ Command and drag it.
 
 ## Date formats
 

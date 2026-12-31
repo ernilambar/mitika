@@ -19,7 +19,7 @@ struct SettingsStoreTests {
     #expect(settings.language == .nepali)
     #expect(settings.template == .standard)
     #expect(settings.firstWeekday == .sunday)
-    #expect(settings.showsGregorianDays)
+    #expect(!settings.showsGregorianDays)
   }
 
   @Test("Happy: changes survive a relaunch")
@@ -29,13 +29,13 @@ struct SettingsStoreTests {
     settings.language = .english
     settings.pattern = "YYYY-MM-DD"
     settings.firstWeekday = .monday
-    settings.showsGregorianDays = false
+    settings.showsGregorianDays = true
 
     let relaunched = SettingsStore(defaults: defaults)
     #expect(relaunched.language == .english)
     #expect(relaunched.pattern == "YYYY-MM-DD")
     #expect(relaunched.firstWeekday == .monday)
-    #expect(!relaunched.showsGregorianDays)
+    #expect(relaunched.showsGregorianDays)
   }
 
   @Test("Angry: unknown saved values fall back to defaults")
@@ -59,6 +59,6 @@ struct SettingsStoreTests {
     let settings = SettingsStore(defaults: defaults)
     #expect(settings.template == .standard)
     #expect(settings.firstWeekday == .sunday)
-    #expect(settings.showsGregorianDays)
+    #expect(!settings.showsGregorianDays)
   }
 }

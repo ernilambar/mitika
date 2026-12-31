@@ -31,7 +31,7 @@ public final class SettingsStore {
     pattern = defaults.string(forKey: Key.pattern) ?? DateTemplate.standard.pattern
     firstWeekday =
       (defaults.object(forKey: Key.firstWeekday) as? Int).flatMap(Weekday.init) ?? .sunday
-    showsGregorianDays = defaults.object(forKey: Key.showsGregorianDays) as? Bool ?? true
+    showsGregorianDays = defaults.object(forKey: Key.showsGregorianDays) as? Bool ?? false
   }
 
   public var template: DateTemplate { DateTemplate(pattern) }
