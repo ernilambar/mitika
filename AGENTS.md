@@ -48,11 +48,11 @@ only on macOS with arm64. Without Xcode, `scripts/dev.sh` generates a SwiftPM pa
 
 ## Changelog
 
-Manage `CHANGELOG.md` with `npx @nilambar/flatlog` (`--help` lists the commands). Validate it after
+Manage `CHANGELOG.md` with `npx @nilambar/flatlog@3.3.0` (`--help` lists the commands). Validate it after
 every change:
 
 ```sh
-npx @nilambar/flatlog validate
+npx @nilambar/flatlog@3.3.0 validate
 ```
 
 ## Releasing
@@ -60,7 +60,8 @@ npx @nilambar/flatlog validate
 The version lives only in `Config/App.xcconfig`. For each release:
 
 1. Set `MARKETING_VERSION` to the new version and increase `CURRENT_PROJECT_VERSION` by 1.
-2. Run `npx @nilambar/flatlog release <version>`, then `npx @nilambar/flatlog validate <version>`.
+2. Run `npx @nilambar/flatlog@3.3.0 release <version>`, then
+   `npx @nilambar/flatlog@3.3.0 validate <version>`.
 3. Run the quality gate, then commit and push to `main`.
 4. Push the tag `v<version>`. `.github/workflows/release.yml` fails if the tag does not match
    `MARKETING_VERSION` and the top changelog version; otherwise it builds and publishes the zip.
