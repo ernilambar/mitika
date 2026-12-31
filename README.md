@@ -6,13 +6,12 @@
 
 **Today's Nepali date in your Mac's menu bar.**
 
-[![Release](https://img.shields.io/github/v/release/ernilambar/mitika)](https://github.com/ernilambar/mitika/releases/latest)
-[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
-![macOS 15+](https://img.shields.io/badge/macOS-15%2B-000000?logo=apple&logoColor=white)
-![Apple silicon](https://img.shields.io/badge/Apple%20silicon-arm64-555555)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
-
 </div>
+
+[![Latest release](https://img.shields.io/github/v/release/ernilambar/mitika?label=release&color=blue)](https://github.com/ernilambar/mitika/releases/latest)
+[![CI status](https://img.shields.io/github/actions/workflow/status/ernilambar/mitika/ci.yml?branch=main&label=CI)](https://github.com/ernilambar/mitika/actions/workflows/ci.yml)
+[![Supported platforms](https://img.shields.io/badge/platform-macOS%2015%2B-blue?logo=apple)](#requirements)
+[![License](https://img.shields.io/github/license/ernilambar/mitika?label=license&color=blue)](LICENSE)
 
 ## Features
 
