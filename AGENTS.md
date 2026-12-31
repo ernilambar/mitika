@@ -8,6 +8,9 @@ A macOS menu bar app that shows the Bikram Sambat (BS) date. Swift 6, SwiftUI, m
 - `./dev.sh test`: tests only. Also works on Linux, as does `lint`.
 - `./dev.sh run`: build and launch.
 
+Without Xcode, `dev.sh` builds the app with SwiftPM from a package generated in `build/clt`. That path is for
+local development only. Bundle settings it needs from `App.xcconfig` are listed in `bundle_app`.
+
 On Linux the app target can't be compiled. Say so when you have changed `App/`.
 
 ## Layout

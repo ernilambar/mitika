@@ -25,7 +25,7 @@
 ## Requirements
 
 - A Mac with Apple silicon, running macOS 15 or later
-- Xcode 16 or later, to build it
+- Xcode 16 or later, to build it. For local builds, Command Line Tools with the macOS 26 SDK also work
 
 ## Build and run
 
