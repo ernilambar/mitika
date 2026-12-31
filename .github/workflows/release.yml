@@ -1,0 +1,104 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Check tag matches MARKETING_VERSION
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check tag matches MARKETING_VERSION
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="$(sed -n 's/^MARKETING_VERSION[[:space:]]*=[[:space:]]*//p' \
+            Config/App.xcconfig | head -n 1 | sed 's/[[:space:]]*$//')"
+          if [ -z "$version" ]; then
+            echo "MARKETING_VERSION not found in Config/App.xcconfig" >&2
+            exit 1
+          fi
+          if [ "v$version" != "$TAG" ]; then
+            echo "Tag $TAG does not match MARKETING_VERSION $version" >&2
+            exit 1
+          fi
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Check changelog matches tag
+        env:
+          TAG: ${{ github.ref_name }}
+        run: npx --yes @nilambar/flatlog@3.2.0 validate "${TAG#v}"
+
+  build:
+    name: Build and publish (macOS arm64)
+    needs: verify
+    # Same runner as CI; Apple silicon, so the ad-hoc signed bundle is arm64.
+    runs-on: macos-15
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Lint, test and build
+        run: ./scripts/dev.sh check
+
+      - name: Package
+        run: |
+          name="$(sed -n 's/^APP_NAME[[:space:]]*=[[:space:]]*//p' Config/App.xcconfig | head -n 1)"
+          mkdir -p dist
+          ditto -c -k --keepParent "build/Build/Products/Release/$name.app" "dist/$name-macos-arm64.zip"
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#v}"
+          # Release body: this version's bullets from CHANGELOG.md (flatlog).
+          notes="$(npx --yes @nilambar/flatlog@3.2.0 get-release-notes "$version")"
+          [ -n "$notes" ] || { echo "no notes for $version" >&2; exit 1; }
+
+          git fetch --tags --force --quiet
+          PREVIOUS_TAG="$(git tag --sort=-v:refname | awk -v tag="$TAG" 'found { print; exit } $0 == tag { found = 1 }')"
+
+          {
+            printf '%s\n' "$notes"
+            if [ -n "$PREVIOUS_TAG" ] && [ "$PREVIOUS_TAG" != "$TAG" ]; then
+              printf '\n**Full Changelog**: %s/%s/compare/%s...%s\n' \
+                "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$PREVIOUS_TAG" "$TAG"
+            fi
+          } > "$RUNNER_TEMP/release-notes.md"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.zip --clobber
+            gh release edit "$TAG" --notes-file "$RUNNER_TEMP/release-notes.md"
+          else
+            gh release create "$TAG" dist/*.zip \
+              --title "$TAG" \
+              --notes-file "$RUNNER_TEMP/release-notes.md" \
+              --target "$(git rev-parse HEAD)"
+          fi
