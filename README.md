@@ -29,6 +29,16 @@
 
 ## Install
 
+### Homebrew
+
+```sh
+brew tap ernilambar/tap
+brew trust ernilambar/tap
+brew install --cask ernilambar/tap/mitika
+```
+
+### Manual
+
 1. Download `Mitika-macos-arm64.zip` from the [latest release](https://github.com/ernilambar/mitika/releases/latest).
 2. Unzip it and move **Mitika** to your **Applications** folder.
 3. Open it. macOS blocks the first launch because the app is not notarized by Apple.
