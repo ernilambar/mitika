@@ -39,12 +39,12 @@ jobs:
       - name: Setup Node
         uses: ./.github/actions/setup-node-cache
         with:
-          flatlog-version: '3.3.0'
+          flatlog-version: '3.4.0'
 
       - name: Check changelog matches tag
         env:
           TAG: ${{ github.ref_name }}
-        run: npx --yes @nilambar/flatlog@3.3.0 validate "${TAG#v}"
+        run: npx --yes @nilambar/flatlog@3.4.0 validate "${TAG#v}"
 
   build:
     name: Build and publish (macOS arm64)
@@ -69,7 +69,7 @@ jobs:
       - name: Setup Node
         uses: ./.github/actions/setup-node-cache
         with:
-          flatlog-version: '3.3.0'
+          flatlog-version: '3.4.0'
 
       - name: Publish
         env:
@@ -79,7 +79,7 @@ jobs:
         run: |
           version="${TAG#v}"
           # Release body: this version's bullets from CHANGELOG.md (flatlog).
-          notes="$(npx --yes @nilambar/flatlog@3.3.0 get-release-notes "$version")"
+          notes="$(npx --yes @nilambar/flatlog@3.4.0 get-release-notes "$version")"
           [ -n "$notes" ] || { echo "no notes for $version" >&2; exit 1; }
 
           git fetch --tags --force --quiet
