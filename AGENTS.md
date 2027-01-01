@@ -24,6 +24,7 @@ Build: `./scripts/dev.sh build`
 Test: `./scripts/dev.sh test`
 Lint: `./scripts/dev.sh lint`
 Format: `./scripts/dev.sh format`
+Markdown format: `npx prettier@3 --write "**/*.md"` (run after editing any Markdown file)
 Typecheck: `swift build --package-path CalendarKit`
 
 `./scripts/dev.sh help` lists all tasks. `lint` and `test` also work on Linux; the app target builds
@@ -74,6 +75,7 @@ Run this before declaring any task complete and verify it exits with code 0:
 
 ```sh
 ./scripts/dev.sh check
+npx prettier@3 --check "**/*.md"
 ```
 
 This runs `swift format lint --strict`, the full test suite, and a signed release build, matching

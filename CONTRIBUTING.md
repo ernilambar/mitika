@@ -20,12 +20,12 @@ The app has no Dock icon. Look for the date in the menu bar. To move it, hold �
 ./scripts/dev.sh help    # all commands
 ```
 
-| Folder | Contents |
-| --- | --- |
-| `App/` | SwiftUI menu bar app |
+| Folder         | Contents                                         |
+| -------------- | ------------------------------------------------ |
+| `App/`         | SwiftUI menu bar app                             |
 | `CalendarKit/` | Date conversion, formatting, app state and tests |
-| `Config/` | App name, bundle ID, version and entitlements |
-| `Design/` | Icon source |
+| `Config/`      | App name, bundle ID, version and entitlements    |
+| `Design/`      | Icon source                                      |
 
 ## Make a change
 
@@ -39,12 +39,12 @@ The app has no Dock icon. Look for the date in the menu bar. To move it, hold �
 
 Right-click the date in the menu bar and choose **Settings**, then pick a preset or type a format.
 
-| Code | English | Nepali |
-| --- | --- | --- |
-| `YYYY`, `YY` | 2083, 83 | २०८३, ८३ |
-| `MMMM` | Paush | पुष |
-| `MM`, `M` | 09, 9 | ०९, ९ |
-| `DD`, `D` | 06, 6 | ०६, ६ |
+| Code          | English     | Nepali      |
+| ------------- | ----------- | ----------- |
+| `YYYY`, `YY`  | 2083, 83    | २०८३, ८३    |
+| `MMMM`        | Paush       | पुष          |
+| `MM`, `M`     | 09, 9       | ०९, ९       |
+| `DD`, `D`     | 06, 6       | ०६, ६       |
 | `dddd`, `ddd` | Monday, Mon | सोमबार, सोम |
 
 Put words in square brackets to keep them as written: `D MMMM [गते]`.
