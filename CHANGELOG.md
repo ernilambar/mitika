@@ -1,6 +1,6 @@
 # Changelog
 
-## X.X.X - YYYY-MM-DD
+## 0.1.1 - 2027-01-01
 
 - Changed: Move Settings and Quit to the menu bar right-click menu
 
