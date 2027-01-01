@@ -9,6 +9,7 @@ final class StatusItemController: NSObject {
   private let model: CalendarModel
   private let statusItem: NSStatusItem
   private let settingsWindowController = SettingsWindowController()
+  private let aboutWindowController = AboutWindowController()
   private var popupPanel: NSPanel?
   private var lastDismissal = Date.distantPast
 
@@ -25,13 +26,8 @@ final class StatusItemController: NSObject {
     settingsWindowController.show(model: model)
   }
 
-  private var appName: String {
-    for key in ["CFBundleDisplayName", "CFBundleName"] {
-      if let name = Bundle.main.object(forInfoDictionaryKey: key) as? String, !name.isEmpty {
-        return name
-      }
-    }
-    return ProcessInfo.processInfo.processName
+  @objc func showAbout(_ sender: Any?) {
+    aboutWindowController.show()
   }
 
   private func configureButton() {
@@ -77,13 +73,18 @@ final class StatusItemController: NSObject {
 
   private func makeMenu() -> NSMenu {
     let menu = NSMenu()
+    let aboutItem = NSMenuItem(
+      title: "About \(AppInfo.name)", action: #selector(showAbout(_:)), keyEquivalent: "")
+    aboutItem.target = self
+    menu.addItem(aboutItem)
+    menu.addItem(.separator())
     let settingsItem = NSMenuItem(
       title: "Settings…", action: #selector(showSettings(_:)), keyEquivalent: ",")
     settingsItem.target = self
     menu.addItem(settingsItem)
     menu.addItem(.separator())
     menu.addItem(
-      withTitle: "Quit \(appName)",
+      withTitle: "Quit \(AppInfo.name)",
       action: #selector(NSApplication.terminate(_:)),
       keyEquivalent: "q")
     return menu
