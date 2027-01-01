@@ -37,7 +37,7 @@ The app has no Dock icon. Look for the date in the menu bar. To move it, hold ‚å
 
 ## Date formats
 
-Open **Settings** from the popup, then pick a preset or type a format.
+Right-click the date in the menu bar and choose **Settings**, then pick a preset or type a format.
 
 | Code | English | Nepali |
 | --- | --- | --- |

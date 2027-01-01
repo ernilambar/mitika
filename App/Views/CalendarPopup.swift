@@ -5,7 +5,6 @@ import SwiftUI
 
 struct CalendarPopup: View {
   let model: CalendarModel
-  @Environment(\.openSettings) private var openSettings
 
   var body: some View {
     VStack(spacing: 12) {
@@ -53,16 +52,7 @@ struct CalendarPopup: View {
         .keyboardShortcut("t")
         .disabled(model.today == nil || model.today?.bsMonth == model.visibleMonth)
       Spacer()
-      Button("Settings", systemImage: "gearshape") {
-        // A menu bar app is never frontmost, so its settings would open behind other windows.
-        NSApp.activate(ignoringOtherApps: true)
-        openSettings()
-      }
-      .keyboardShortcut(",")
-      Button("Quit", systemImage: "power") { NSApp.terminate(nil) }
-        .keyboardShortcut("q")
     }
-    .labelStyle(.iconOnly)
     .buttonStyle(.borderless)
   }
 }
